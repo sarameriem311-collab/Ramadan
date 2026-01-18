@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تهنئة رمضان</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f3d2e, #0b2e23);
+  color: #f5f5dc;
+  font-family: 'Scheherazade New', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.container {
+  background: rgba(0,0,0,0.35);
+  padding: 30px;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 420px;
+}
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  font-family: 'Amiri', serif;
+}
+button {
+  background: #d4af37;
+  color: #0b2e23;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  opacity: 0.9;
+}
+.result {
+  margin-top: 25px;
+  font-size: 26px;
+  line-height: 1.6;
+  display: none;
+}
+.gif {
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <input type="text" id="name" placeholder="اكتب اسمك هنا ✨">
+  <select id="phrase">
+    <option value="">اختر عبارة تهنئة 🌙</option>
+    <option value="يهنئكم بحلول شهر رمضان المبارك">يهنئكم بحلول شهر رمضان المبارك</option>
+    <option value="اللهم يبلغكم رمضان في أحسن حال">اللهم يبلغكم رمضان في أحسن حال</option>
+    <option value="رمضان كريم، تقبل الله منا ومنكم">رمضان كريم، تقبل الله منا ومنكم</option>
+    <option value="أسأل الله أن يجعله شهر خير وبركة عليكم">أسأل الله أن يجعله شهر خير وبركة عليكم</option>
+    <option value="كل عام وأنتم إلى الله أقرب">كل عام وأنتم إلى الله أقرب</option>
+  </select>
+  <button onclick="generate()">أنشئ التهنئة ✨</button>
+  <div class="result" id="result"></div>
+  <div class="gif" id="gif" style="display:none;">
+    <img src="https://media.giphy.com/media/l0MYC0LajbaPoEADu/giphy.gif" width="180">
+  </div>
+</div>
+
+<script>
+function generate() {
+  const name = document.getElementById("name").value.trim();
+  const phrase = document.getElementById("phrase").value;
+  if (name === "" || phrase === "") return;
+  document.getElementById("result").innerHTML =
+    "🌙 <strong>" + name + "</strong><br>" + phrase + " 🤍";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("gif").style.display = "block";
+}
+</script>
+
+</body>
+</html>
